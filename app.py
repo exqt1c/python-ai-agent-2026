@@ -114,11 +114,10 @@ with gr.Blocks(
         "ИИ-помощник для изучения программирования"
     )
 
-    chat = gr.Chatbot(
-        label="Диалог с наставником",
-        type="messages",
-        height=400
-    )
+chat = gr.Chatbot(
+    label="Диалог с наставником",
+    height=400
+)
 
     message = gr.Textbox(
         label="Ваш вопрос",
