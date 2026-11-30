@@ -33,17 +33,31 @@ def reply_to_user(message, history):
             contents = []
 
             # Передаём историю переписки
-            for item in history[-12:]:
-                role = item.get("role")
-                text = item.get("content")
 
-                if role in ("user", "assistant") and isinstance(text, str):
-                    contents.append(
-                        types.Content(
-                            role="model" if role == "assistant" else "user",
-                            parts=[types.Part(text=text)]
-                        )
-                    )
+for item in history[-12:]:
+    role = item.get("role")
+    content = item.get("content", "")
+
+    if isinstance(content, str):
+        text = content
+    elif isinstance(content, list):
+        text = "\n".join(
+            block.get("text", "")
+            for block in content
+            if isinstance(block, dict)
+            and block.get("type") == "text"
+        )
+    else:
+        text = ""
+
+    if role in ("user", "assistant") and text.strip():
+        contents.append(
+            types.Content(
+                role="model" if role == "assistant" else "user",
+                parts=[types.Part(text=text)]
+            )
+        )
+
 
             contents.append(
                 types.Content(
